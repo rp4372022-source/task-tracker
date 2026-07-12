@@ -1,0 +1,231 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    background-color: #f3f4f6;
+    overflow: hidden; /* Fixes layout to stop the entire window from scrolling */
+}
+
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Fixed Top Panel */
+.top-panel {
+    background-color: #ffffff;
+    border-bottom: 2px solid #000000;
+    padding: 15px;
+    text-align: center;
+}
+
+.top-panel h1 {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+/* Scrollable Middle Panel */
+.middle-panel {
+    flex: 1;
+    overflow-y: auto; /* Activates pure scrolling here when list grows huge */
+    padding: 20px;
+    position: relative;
+    background-color: #ffffff;
+}
+
+.tasks-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 90px; /* Safe cushion area for the floating add button */
+}
+
+/* Custom Task Row Layout matching your wireframe sketch */
+.task-row {
+    display: flex;
+    border: 3px solid #000000;
+    background: #ffffff;
+    border-radius: 4px;
+}
+
+.task-num-box {
+    width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: bold;
+    border-right: 3px solid #000000;
+    background: #f8fafc;
+}
+
+.task-desc {
+    flex: 1;
+    padding: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #000000 !important; /* Forces your description text to stay solid black */
+}
+
+.task-desc span {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-top: 4px;
+    font-weight: normal;
+}
+
+.task-checkbox-box {
+    width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-checkbox-box input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.task-actions-box {
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    border-left: 3px solid #000000;
+}
+
+.task-actions-box button {
+    flex: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn-row-edit {
+    border-bottom: 2px solid #000000;
+    background: #fef08a;
+}
+.btn-row-edit:hover { background: #fde047; }
+
+.btn-row-delete {
+    background: #fee2e2;
+}
+.btn-row-delete:hover { background: #fca5a5; }
+
+/* Floating '+' Action Button */
+.floating-add-btn {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #000000;
+    background: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    transition: transform 0.1s;
+    z-index: 10;
+}
+.floating-add-btn:hover { transform: translateX(-50%) scale(1.05); }
+
+/* Fixed Bottom Panel */
+.bottom-panel {
+    background-color: #ffffff;
+    border-top: 2px solid #000000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+}
+
+.metrics {
+    display: flex;
+    gap: 40px;
+    font-size: 1rem;
+}
+
+.clear-all-btn {
+    border: 3px solid #000000;
+    background: #ffffff;
+    padding: 8px 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.clear-all-btn:hover { background: #fee2e2; }
+
+/* Modal and Confirmation Overlays */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.hidden { display: none !important; }
+
+.form-card, .confirm-card {
+    background: #ffffff;
+    border: 3px solid #000000;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 4px;
+}
+
+.form-card h3, .confirm-card p {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.form-card input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 2px solid #000000;
+    border-radius: 4px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 10px;
+    font-weight: bold;
+    border: 2px solid #000000;
+    cursor: pointer;
+}
+
+.btn-confirm { background: #bbf7d0; }
+.btn-confirm:hover { background: #86efac; }
+.btn-cancel { background: #ffffff; }
+.btn-cancel:hover { background: #e2e8f0; }
+.btn-danger-confirm { background: #fca5a5; }
+.btn-danger-confirm:hover { background: #f87171; }

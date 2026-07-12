@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- FIXED TOP PANEL -->
+    <header class="top-panel">
+        <h1>List of tasks</h1>
+    </header>
+
+    <!-- SCROLLABLE MIDDLE CONTAINER -->
+    <main class="middle-panel" id="middlePanel">
+        <div class="tasks-list" id="tasksList">
+            <!-- Dynamically populated rows from JS -->
+        </div>
+
+        <!-- Floating Trigger Add Button -->
+        <button class="floating-add-btn" id="openFormBtn">+</button>
+
+        <!-- Spawning Input Form Modal Container -->
+        <div class="modal-overlay hidden" id="formModal">
+            <div class="form-card">
+                <h3>Add / Update Task Entry</h3>
+                <input type="number" id="formId" placeholder="Database Primary ID (e.g., 101)" required>
+                <input type="text" id="formStudentName" placeholder="Student Name" required>
+                <input type="number" id="formTaskId" placeholder="Task Number Label (e.g., 1)" required>
+                <input type="text" id="formTaskName" placeholder="Task Description" required>
+                <div class="modal-actions">
+                    <button class="btn-confirm" id="saveTaskBtn">Confirm</button>
+                    <button class="btn-cancel" id="closeFormBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Destructive Action Confirmation Modal -->
+        <div class="modal-overlay hidden" id="confirmModal">
+            <div class="confirm-card">
+                <p id="confirmMessage">Are you sure you want to proceed?</p>
+                <div class="modal-actions">
+                    <button class="btn-danger-confirm" id="yesConfirmBtn">Yes</button>
+                    <button class="btn-cancel" id="noConfirmBtn">No</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FIXED BOTTOM PANEL -->
+    <footer class="bottom-panel">
+        <div class="metrics">
+            <span>Total Tasks: <strong id="totalTasks">0</strong></span>
+            <span>Remaining Tasks: <strong id="remainingTasks">0</strong></span>
+            <span>Tasks Done: <strong id="tasksDone">0</strong></span>
+        </div>
+        <button class="clear-all-btn" id="clearAllBtn">Clear all tasks</button>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
